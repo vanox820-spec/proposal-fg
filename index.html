@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Авито для Спецрешения — Анализ и предложение</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","SF Pro Display",Roboto,sans-serif;
+    line-height:1.6;color:#1a2332;background:#f8fafc;margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  /* HEADER */
+  .hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);
+    color:#fff;padding:72px 0 56px;position:relative;overflow:hidden;
+  }
+  .hero::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(800px circle at 80% 20%,rgba(14,165,233,0.18),transparent);
+    pointer-events:none}
+  .hero-content{position:relative;z-index:1}
+  .hero h1{margin:0 0 12px;font-size:42px;font-weight:700;letter-spacing:-0.02em;line-height:1.1}
+  .hero .subtitle{font-size:19px;color:#cbd5e1;margin:0 0 32px;max-width:780px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.18);border-radius:6px;
+    padding:6px 14px;font-size:13px;color:#e2e8f0
+  }
+  /* TL;DR */
+  .tldr-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    margin-top:40px;
+  }
+  .tldr-card{
+    background:#fff;border-radius:12px;padding:24px;
+    box-shadow:0 4px 12px rgba(15,23,42,0.06);
+    border-top:3px solid #0ea5e9;color:#1a2332
+  }
+  .tldr-card.warn{border-top-color:#f59e0b}
+  .tldr-card.good{border-top-color:#16a34a}
+  .tldr-num{font-size:32px;font-weight:700;margin:0 0 6px;color:#0f172a;letter-spacing:-0.02em}
+  .tldr-label{font-size:14px;color:#64748b;text-transform:uppercase;letter-spacing:0.04em}
+  .tldr-desc{font-size:14px;color:#475569;margin-top:8px;line-height:1.5}
+
+  /* SECTIONS */
+  section{padding:56px 0;border-bottom:1px solid #e2e8f0}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:30px;font-weight:700;margin:0 0 8px;letter-spacing:-0.01em;color:#0f172a}
+  h2 .num{color:#0ea5e9;font-size:18px;font-weight:600;display:block;margin-bottom:6px;letter-spacing:0.05em;text-transform:uppercase}
+  h3{font-size:20px;font-weight:600;margin:32px 0 16px;color:#1e293b}
+  .section-intro{font-size:17px;color:#475569;margin:0 0 32px;max-width:780px}
+
+  /* CARDS */
+  .card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(15,23,42,0.05);margin-bottom:16px;border:1px solid #e2e8f0}
+  .card-grid{display:grid;gap:16px}
+  .card-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .card-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+
+  /* COMPETITOR CARD */
+  .comp-card{
+    background:#fff;border-radius:10px;padding:20px;border:1px solid #e2e8f0;
+    box-shadow:0 1px 4px rgba(15,23,42,0.04);transition:transform 0.15s ease,box-shadow 0.15s ease;
+  }
+  .comp-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,0.1)}
+  .comp-card .name{font-weight:600;font-size:16px;color:#0f172a;margin:0 0 4px;line-height:1.3}
+  .comp-card .meta{font-size:13px;color:#64748b;margin-bottom:12px}
+  .comp-card .stats{display:flex;gap:16px;margin-bottom:14px}
+  .comp-card .stat{flex:1}
+  .comp-card .stat .val{font-size:22px;font-weight:700;color:#0ea5e9;line-height:1}
+  .comp-card .stat .lbl{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px}
+  .comp-card .stat.muted .val{color:#94a3b8}
+  .comp-card .topad{font-size:13px;color:#475569;background:#f1f5f9;padding:10px 12px;border-radius:6px;margin-top:10px;border-left:3px solid #0ea5e9}
+  .comp-card .topad .ad-meta{color:#64748b;margin-bottom:4px;font-size:11px}
+  .comp-card a{color:#0ea5e9;text-decoration:none;font-size:13px;font-weight:500}
+  .comp-card a:hover{text-decoration:underline}
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(15,23,42,0.04)}
+  th{background:#0f172a;color:#fff;padding:12px 14px;text-align:left;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+  td{padding:12px 14px;border-bottom:1px solid #e2e8f0;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#f8fafc}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+  td.hot{color:#dc2626;font-weight:600}
+  td.warm{color:#f59e0b;font-weight:600}
+  td.cold{color:#94a3b8}
+
+  /* CITY BADGES */
+  .city-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;margin-left:4px}
+  .city-badge.green{background:#dcfce7;color:#15803d}
+  .city-badge.red{background:#fee2e2;color:#b91c1c}
+  .city-badge.gray{background:#f1f5f9;color:#64748b}
+  .city-badge.yellow{background:#fef3c7;color:#a16207}
+
+  /* PROMO BARS */
+  .promo-row{display:grid;grid-template-columns:140px 1fr 80px;gap:12px;align-items:center;margin-bottom:12px}
+  .promo-row .lbl{font-weight:600;font-size:14px}
+  .promo-row .bar-wrap{background:#e2e8f0;border-radius:6px;height:28px;position:relative;overflow:hidden}
+  .promo-row .bar{height:100%;background:linear-gradient(90deg,#0ea5e9,#0284c7);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:600;font-size:13px;transition:width 0.6s ease}
+  .promo-row .mult{font-weight:700;font-size:18px;color:#0ea5e9;text-align:right}
+
+  /* SCENARIO CALCULATOR */
+  .calc{background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-radius:16px;padding:32px;margin-top:24px;box-shadow:0 8px 24px rgba(15,23,42,0.08)}
+  .scenario-tabs{display:flex;gap:8px;margin-bottom:32px;background:#f1f5f9;padding:6px;border-radius:10px}
+  .scenario-tab{
+    flex:1;padding:14px 20px;border:none;background:transparent;cursor:pointer;
+    border-radius:8px;font-size:15px;font-weight:600;color:#64748b;
+    transition:all 0.2s ease;font-family:inherit;
+  }
+  .scenario-tab:hover{color:#1e293b}
+  .scenario-tab.active{background:#fff;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,0.08)}
+  .scenario-tab[data-scenario="bad"].active{color:#dc2626;box-shadow:0 2px 8px rgba(220,38,38,0.15)}
+  .scenario-tab[data-scenario="real"].active{color:#0284c7;box-shadow:0 2px 8px rgba(2,132,199,0.15)}
+  .scenario-tab[data-scenario="good"].active{color:#16a34a;box-shadow:0 2px 8px rgba(22,163,74,0.15)}
+
+  .funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}
+  .funnel-step{position:relative;background:#fff;border-radius:10px;padding:20px 16px;text-align:center;border:1px solid #e2e8f0;transition:all 0.3s ease;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+  .funnel-step:not(:last-child)::after{
+    content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+    color:#cbd5e1;font-size:22px;font-weight:700;z-index:1;
+    background:#f8fafc;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center
+  }
+  .funnel-step .step-lbl{font-size:11px;text-transform:uppercase;color:#64748b;font-weight:600;letter-spacing:0.04em;margin-bottom:8px}
+  .funnel-step .step-val{font-size:34px;font-weight:700;color:#0f172a;letter-spacing:-0.02em;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .funnel-step .step-unit{font-size:13px;color:#64748b;margin-bottom:6px}
+  .funnel-step .step-rate{font-size:12px;color:#0ea5e9;font-weight:600;background:#e0f2fe;padding:2px 8px;border-radius:4px;display:inline-block;margin-top:auto}
+
+  .funnel.bad .funnel-step{border-color:#fecaca}
+  .funnel.bad .step-val{color:#dc2626}
+  .funnel.bad .step-rate{color:#dc2626;background:#fee2e2}
+  .funnel.real .funnel-step{border-color:#bae6fd}
+  .funnel.real .step-val{color:#0284c7}
+  .funnel.real .step-rate{color:#0284c7;background:#e0f2fe}
+  .funnel.good .funnel-step{border-color:#bbf7d0}
+  .funnel.good .step-val{color:#16a34a}
+  .funnel.good .step-rate{color:#16a34a;background:#dcfce7}
+
+  .scenario-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid #e2e8f0}
+  .summ-card{background:#fff;border-radius:10px;padding:18px;text-align:center;border:1px solid #e2e8f0}
+  .summ-card .label{font-size:12px;color:#64748b;text-transform:uppercase;font-weight:600;margin-bottom:8px;letter-spacing:0.04em}
+  .summ-card .value{font-size:24px;font-weight:700;color:#0f172a;letter-spacing:-0.01em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .summ-card .detail{font-size:13px;color:#64748b;margin-top:4px}
+
+  /* BUDGET */
+  .budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+  .budget-block{background:#fff;border-radius:12px;padding:24px;border:1px solid #e2e8f0}
+  .budget-block h4{margin:0 0 12px;font-size:15px;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;font-weight:600}
+  .budget-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+  .budget-line:last-child{border-bottom:none}
+  .budget-line.total{font-weight:700;font-size:16px;color:#0f172a;border-top:2px solid #0f172a;border-bottom:none;margin-top:6px;padding-top:14px}
+  .budget-line .val{font-variant-numeric:tabular-nums;font-weight:600;color:#0f172a}
+
+  /* ROADMAP */
+  .roadmap{position:relative;padding-left:36px;margin-top:24px}
+  .roadmap::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:#cbd5e1}
+  .week{position:relative;margin-bottom:24px;background:#fff;border-radius:10px;padding:20px;border:1px solid #e2e8f0}
+  .week::before{content:"";position:absolute;left:-30px;top:24px;width:14px;height:14px;background:#0ea5e9;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0ea5e9}
+  .week h4{margin:0 0 6px;font-size:16px;font-weight:600;color:#0f172a}
+  .week .week-goal{color:#64748b;font-size:14px;margin-bottom:12px;font-style:italic}
+  .week ul{margin:0;padding-left:20px}
+  .week li{margin-bottom:4px;font-size:14px;color:#334155}
+  .week .artifact{margin-top:12px;padding:8px 12px;background:#f1f5f9;border-radius:6px;font-size:13px;color:#475569;border-left:3px solid #0ea5e9}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;border-radius:16px;padding:40px;text-align:center;margin-top:32px}
+  .cta h3{color:#fff;font-size:24px;margin:0 0 12px}
+  .cta p{color:#cbd5e1;margin:0 0 20px;font-size:16px}
+  .cta .price-line{font-size:32px;font-weight:700;color:#fff;margin:12px 0 8px;letter-spacing:-0.01em}
+  .cta .price-detail{color:#cbd5e1;font-size:15px}
+
+  /* Summary table */
+  .summary-table{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,0.06)}
+  .summary-table table{box-shadow:none;border-radius:0}
+  .summary-table th{background:#1e3a5f}
+  .summary-row-highlight td{background:#fef3c7 !important;font-weight:600}
+  .summary-row-good td{background:#dcfce7 !important;font-weight:600}
+
+  /* Keyword bars */
+  .kw-row{display:grid;grid-template-columns:240px 1fr 100px 70px;gap:14px;align-items:center;margin-bottom:10px;padding:6px 0;font-size:14px}
+  .kw-row .kw-label{font-weight:600;color:#1e293b}
+  .kw-row .kw-label small{display:block;color:#94a3b8;font-weight:400;font-size:11px;margin-top:2px}
+  .kw-row .kw-bar-wrap{background:#e2e8f0;border-radius:6px;height:22px;overflow:hidden}
+  .kw-row .kw-bar{height:100%;background:linear-gradient(90deg,#0ea5e9,#0284c7);border-radius:6px}
+  .kw-row .kw-ctr{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#0ea5e9;font-size:16px}
+  .kw-row .kw-cnt{text-align:right;font-variant-numeric:tabular-nums;color:#64748b;font-size:13px}
+  .kw-row.hot .kw-bar{background:linear-gradient(90deg,#16a34a,#15803d)}
+  .kw-row.hot .kw-ctr{color:#16a34a}
+  .kw-row.cold .kw-bar{background:linear-gradient(90deg,#94a3b8,#64748b)}
+  .kw-row.cold .kw-ctr{color:#64748b}
+
+  /* Helpers */
+  .highlight-box{background:#fef3c7;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:6px;margin:20px 0}
+  .highlight-box.green{background:#dcfce7;border-left-color:#16a34a}
+  .highlight-box.blue{background:#dbeafe;border-left-color:#0ea5e9}
+  .highlight-box.red{background:#fee2e2;border-left-color:#dc2626}
+  .small-link{color:#0ea5e9;text-decoration:none;font-size:13px}
+  .small-link:hover{text-decoration:underline}
+
+  /* Mobile */
+  @media(max-width:840px){
+    .hero h1{font-size:32px}
+    .tldr-grid,.card-grid.cols-2,.card-grid.cols-3,.card-grid.cols-4{grid-template-columns:1fr}
+    .funnel{grid-template-columns:1fr;gap:8px}
+    .funnel-step:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-14px;transform:translateX(50%)}
+    .scenario-summary{grid-template-columns:1fr 1fr}
+    .budget-grid{grid-template-columns:1fr}
+    .promo-row{grid-template-columns:1fr;gap:6px}
+    .scenario-tab{padding:10px 6px;font-size:13px}
+    table{font-size:13px}
+    th,td{padding:8px 10px}
+  }
+  .footer-note{font-size:13px;color:#64748b;margin-top:8px;font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-content">
+    <h1>Авито для Спецрешения</h1>
+    <p class="subtitle">Анализ ниши «Контейнерные АЗС» на Авито и предложение по запуску. Парсинг 1 709 объявлений за 60 дней, 90 продавцов, фокус на живом дневном спросе.</p>
+    <div class="hero-badges">
+      <span class="badge">Дата анализа: 18 июня 2026</span>
+      <span class="badge">1 709 объявлений</span>
+      <span class="badge">90 продавцов</span>
+      <span class="badge">Горизонт: 3 месяца</span>
+    </div>
+
+    <div class="tldr-grid">
+      <div class="tldr-card good">
+        <div class="tldr-num">30 000</div>
+        <div class="tldr-label">Просмотров в месяц</div>
+        <div class="tldr-desc">Дневной объём ниши на Авито — около 1 000 просмотров. Это потолок, который сейчас делят 90 продавцов без вас.</div>
+      </div>
+      <div class="tldr-card warn">
+        <div class="tldr-num">0</div>
+        <div class="tldr-label">Объявлений Спецрешения</div>
+        <div class="tldr-desc">В выдаче вас нет. АлтайСпецИзделия (Барнаул, 66 объявлений) и БЕНЗОТ — есть. Покупатели идут к ним.</div>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-num">1 сделка</div>
+        <div class="tldr-label">Окупает 3 месяца</div>
+        <div class="tldr-desc">Одна сделка на 4 млн ₽ при маржинальности 5% покрывает все расходы за квартал. Реалистично — 3 сделки.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- СВОДНАЯ ТАБЛИЦА -->
+<section style="background:#f1f5f9">
+  <div class="container">
+    <h2><span class="num">Анализ · 00</span>Ниша в одной картинке</h2>
+    <p class="section-intro">Сводка показателей по парсингу 1 709 объявлений за 60 дней. Главные выводы — внизу.</p>
+
+    <div class="summary-table">
+      <table>
+        <thead><tr><th>Показатель</th><th class="num">Значение</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td>Всего объявлений в нише</td><td class="num">1 709</td><td>Период данных 20.04–17.06.2026</td></tr>
+          <tr><td>Уникальных продавцов</td><td class="num">90</td><td>Без агрегата «Пользователь» (40 анонимных физлиц)</td></tr>
+          <tr><td>Крупных продавцов (≥50 объявл.)</td><td class="num">4</td><td>Benza, Умные Топливные Решения, АлтайСпецИзделия, МИНИ АЗС</td></tr>
+          <tr><td>Городов / регионов</td><td class="num">272 / 83</td><td>География широкая</td></tr>
+          <tr><td>Суммарных просмотров (за весь срок жизни объявл.)</td><td class="num">426 080</td><td>Среднее 249 на объявление</td></tr>
+          <tr class="summary-row-highlight"><td><strong>Просмотров за последний день (живой спрос)</strong></td><td class="num"><strong>979</strong></td><td><strong>≈ 30 000 / месяц — потолок всей ниши</strong></td></tr>
+          <tr><td>Объявлений с просмотрами сегодня</td><td class="num">258 (15%)</td><td>Остальные 85% выдачи мёртвые</td></tr>
+          <tr class="summary-row-good"><td><strong>Использование платных инструментов</strong></td><td class="num"><strong>13,4%</strong></td><td><strong>86,6% объявлений вообще без продвижения — окно для нас</strong></td></tr>
+          <tr><td>Из них с XL-объявлением</td><td class="num">1,2% (20 шт)</td><td>Самый сильный инструмент почти никто не использует</td></tr>
+          <tr><td>С выделением цветом</td><td class="num">0,4% (7 шт)</td><td>Дешёвая «горячая клавиша» — свободна</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Три ключевых вывода</h3>
+    <div class="card-grid cols-3">
+      <div class="card" style="border-top:3px solid #16a34a">
+        <h4 style="margin-top:0;color:#16a34a">Конкуренция неагрессивная</h4>
+        <p style="margin:0;font-size:14px;color:#475569">86,6% объявлений вообще без продвижения. Только 1,2% используют XL — самый сильный инструмент Авито. Из 90 продавцов лишь 4 ведут массовое размещение, и те — за счёт количества, а не качества.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #f59e0b">
+        <h4 style="margin-top:0;color:#f59e0b">Спрос неравномерный</h4>
+        <p style="margin:0;font-size:14px;color:#475569">За весь срок — 426 000 просмотров (в среднем неплохо), но за день — только 979 (в среднем меньше 1 просмотра на объявление). Это значит: либо низкий интерес в моменте, либо перенасыщенность ниши без трафика — большинство выдачи выгорело.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #0ea5e9">
+        <h4 style="margin-top:0;color:#0ea5e9">Потенциал перехвата мощный</h4>
+        <p style="margin:0;font-size:14px;color:#475569">Почти никто не использует платные инструменты — даже базовое продвижение даст существенное преимущество. В сочетании с правильными ключевыми словами и заголовком «от производителя» можно перехватывать аудиторию и быстро занять видное место.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ТОЧКА А -->
+<section>
+  <div class="container">
+    <h2><span class="num">Точка А · 01</span>Что Спецрешение упускает прямо сейчас</h2>
+    <p class="section-intro">Прямые конкуренты по производству контейнерных АЗС публикуются на Авито активно — собирают просмотры и заявки. Спецрешения в выдаче нет ни в одном городе. Каждый день — это упущенные показы, контакты и сделки, которые идут к другим заводам.</p>
+
+    <h3>Топ-3 реальных лидера живого спроса (по «Сегодня просмотров»)</h3>
+    <div class="card-grid cols-3">
+
+      <div class="comp-card">
+        <div class="name">НЕФТЕКОР</div>
+        <div class="meta">Подмосковье · Рейтинг 5 · 6 отзывов</div>
+        <div class="stats">
+          <div class="stat"><div class="val">106</div><div class="lbl">Сегодня</div></div>
+          <div class="stat"><div class="val">40</div><div class="lbl">Объявл.</div></div>
+          <div class="stat muted"><div class="val">5&nbsp;283</div><div class="lbl">Всего</div></div>
+        </div>
+        <div class="topad">
+          <div class="ad-meta">Топ-объявление: «Мини АЗС» · Балашиха · <span style="white-space:nowrap">700&nbsp;000&nbsp;₽</span></div>
+          <a href="https://www.avito.ru/balashiha/oborudovanie_dlya_biznesa/mini_azs_8215012941" target="_blank" rel="noopener">29 просм/день →</a>
+        </div>
+        <div style="margin-top:10px"><a href="https://www.avito.ru/brands/i165483066" target="_blank" rel="noopener">→ Профиль продавца</a></div>
+      </div>
+
+      <div class="comp-card">
+        <div class="name">Топливные Модульные Системы</div>
+        <div class="meta">СПб + Казань · Рейтинг 5 · 5 отзывов</div>
+        <div class="stats">
+          <div class="stat"><div class="val">106</div><div class="lbl">Сегодня</div></div>
+          <div class="stat"><div class="val">14</div><div class="lbl">Объявл.</div></div>
+          <div class="stat muted"><div class="val">29&nbsp;716</div><div class="lbl">Всего</div></div>
+        </div>
+        <div class="topad">
+          <div class="ad-meta">Топ-объявление: «Мини АЗС TMS 10-40» · Ростов · <span style="white-space:nowrap">1&nbsp;487&nbsp;000&nbsp;₽</span></div>
+          <a href="https://www.avito.ru/rostov-na-donu/oborudovanie_dlya_biznesa/mini_azs_tms_10-40_dlya_prodazhi_topliva_naseleniyu_7945248489" target="_blank" rel="noopener">18 просм/день →</a>
+        </div>
+        <div style="margin-top:10px"><a href="https://www.avito.ru/brands/topmodul.ru" target="_blank" rel="noopener">→ Профиль продавца</a></div>
+      </div>
+
+      <div class="comp-card">
+        <div class="name">Умные Топливные Решения</div>
+        <div class="meta">По всей РФ · Производят КАЗС и бензороботов · Рейтинг 5 · 32 отзыва</div>
+        <div class="stats">
+          <div class="stat"><div class="val">77</div><div class="lbl">Сегодня</div></div>
+          <div class="stat"><div class="val">957</div><div class="lbl">Объявл.</div></div>
+          <div class="stat muted"><div class="val">3&nbsp;459</div><div class="lbl">Всего</div></div>
+        </div>
+        <div class="topad">
+          <div class="ad-meta">Топ-объявление: «Мобильная Мини АЗС» · Краснодар · по запросу</div>
+          <a href="https://www.avito.ru/krasnodar/oborudovanie_dlya_biznesa/mobilnaya_mini_azs_7976365137" target="_blank" rel="noopener">10 просм/день →</a>
+        </div>
+        <div style="margin-top:10px"><a href="https://www.avito.ru/brands/i179882731" target="_blank" rel="noopener">→ Профиль продавца</a></div>
+      </div>
+
+    </div>
+
+    <h3>Ещё 4 заметных конкурента (для контекста)</h3>
+    <div class="card-grid cols-4">
+      <div class="comp-card">
+        <div class="name">ПАМП</div>
+        <div class="meta">Москва, СПб · 11 отз</div>
+        <div class="stats"><div class="stat"><div class="val">19</div><div class="lbl">Сегодня</div></div><div class="stat"><div class="val">3</div><div class="lbl">Объявл.</div></div></div>
+        <a href="https://www.avito.ru/brands/pumptoday" target="_blank" rel="noopener" class="small-link">→ Профиль</a>
+      </div>
+      <div class="comp-card">
+        <div class="name">Технология Роботизированных АЗС</div>
+        <div class="meta">Ростов, Самара, Уфа · 9 отз</div>
+        <div class="stats"><div class="stat"><div class="val">24</div><div class="lbl">Сегодня</div></div><div class="stat"><div class="val">3</div><div class="lbl">Объявл.</div></div></div>
+        <a href="https://www.avito.ru/brands/i8618769" target="_blank" rel="noopener" class="small-link">→ Профиль</a>
+      </div>
+      <div class="comp-card">
+        <div class="name">МИНИ АЗС ДЛЯ ПРЕДПРИЯТИЙ</div>
+        <div class="meta">Юг (Ростов, Воронеж, Волгоград)</div>
+        <div class="stats"><div class="stat"><div class="val">22</div><div class="lbl">Сегодня</div></div><div class="stat"><div class="val">55</div><div class="lbl">Объявл.</div></div></div>
+        <a href="https://www.avito.ru/brands/i189696279" target="_blank" rel="noopener" class="small-link">→ Профиль</a>
+      </div>
+      <div class="comp-card">
+        <div class="name">«БЕНЗОТ» Челябинский завод</div>
+        <div class="meta">Челябинск · Старый лидер, выгорел</div>
+        <div class="stats"><div class="stat"><div class="val">3</div><div class="lbl">Сегодня</div></div><div class="stat muted"><div class="val">60 038</div><div class="lbl">Всего</div></div></div>
+        <a href="https://www.avito.ru/brands/i181385360" target="_blank" rel="noopener" class="small-link">→ Профиль</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ГЕОГРАФИЯ -->
+<section>
+  <div class="container">
+    <h2><span class="num">Анализ · 02</span>Где живёт спрос — карта регионов</h2>
+    <p class="section-intro">Рейтинг по «Сегодня просмотров» (живой суточный спрос). Подмосковье — главный регион (19,3% всего дневного спроса ниши).</p>
+
+    <table>
+      <thead><tr><th>Город / Регион</th><th class="num">Сегодня просм.</th><th class="num">Доля</th><th class="num">Объявл.</th><th class="num">Продавцов</th><th>Маркер</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Санкт-Петербург</strong></td><td class="num hot">92</td><td class="num">9.4%</td><td class="num">20</td><td class="num">12</td><td>Высокий спрос, конкуренция</td></tr>
+        <tr><td>Москва</td><td class="num hot">52</td><td class="num">5.3%</td><td class="num">17</td><td class="num">12</td><td>Высокий спрос, конкуренция</td></tr>
+        <tr><td>Краснодар</td><td class="num warm">47</td><td class="num">4.8%</td><td class="num">20</td><td class="num">9</td><td>Хороший баланс</td></tr>
+        <tr><td>Балашиха (Подмосковье)</td><td class="num warm">39</td><td class="num">4.0%</td><td class="num">9</td><td class="num">3</td><td>НЕФТЕКОР держит</td></tr>
+        <tr><td>Ростов-на-Дону</td><td class="num warm">33</td><td class="num">3.4%</td><td class="num">42</td><td class="num">5</td><td><span class="city-badge red">перегрев</span></td></tr>
+        <tr><td><strong>Казань</strong></td><td class="num warm">30</td><td class="num">3.1%</td><td class="num">8</td><td class="num">6</td><td><span class="city-badge green">слабая конкуренция</span></td></tr>
+        <tr><td>Нижний Новгород</td><td class="num">28</td><td class="num">2.9%</td><td class="num">40</td><td class="num">5</td><td><span class="city-badge red">перегрев</span></td></tr>
+        <tr><td>Уфа</td><td class="num">27</td><td class="num">2.8%</td><td class="num">45</td><td class="num">8</td><td><span class="city-badge red">перегрев</span></td></tr>
+        <tr><td>Новосибирск</td><td class="num">17</td><td class="num">1.7%</td><td class="num">69</td><td class="num">7</td><td><span class="city-badge red">перегрев</span></td></tr>
+        <tr><td>Челябинск</td><td class="num">14</td><td class="num">1.4%</td><td class="num">42</td><td class="num">8</td><td>БЕНЗОТ выгорел</td></tr>
+        <tr><td><strong>Пенза</strong></td><td class="num">10</td><td class="num">1.0%</td><td class="num">8</td><td class="num">4</td><td><span class="city-badge green">слабая конкуренция</span></td></tr>
+        <tr><td><strong>Пермь</strong></td><td class="num">9</td><td class="num">0.9%</td><td class="num">9</td><td class="num">4</td><td><span class="city-badge green">слабая конкуренция</span></td></tr>
+        <tr><td><strong>Тверь</strong></td><td class="num">6</td><td class="num">0.6%</td><td class="num">7</td><td class="num">2</td><td><span class="city-badge green">слабая конкуренция</span></td></tr>
+        <tr><td><strong>Ульяновск</strong></td><td class="num">6</td><td class="num">0.6%</td><td class="num">8</td><td class="num">3</td><td><span class="city-badge green">слабая конкуренция</span></td></tr>
+        <tr><td><strong>Калининград</strong></td><td class="num">5</td><td class="num">0.5%</td><td class="num">7</td><td class="num">3</td><td><span class="city-badge green">слабая конкуренция</span></td></tr>
+        <tr><td>Барнаул (АлтайСпецИзделия)</td><td class="num cold">3</td><td class="num">0.3%</td><td class="num">43</td><td class="num">5</td><td>Не атакуем в м.1</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box green">
+      <strong>🟢 Зелёные зоны:</strong> Казань, Пермь, Тверь, Ульяновск, Калининград, Пенза — везде слабая конкуренция (≤6 продавцов) и живой CTR. Хорошая стратегия для месяца 1.
+    </div>
+  </div>
+</section>
+
+<!-- ЧТО РАБОТАЕТ -->
+<section>
+  <div class="container">
+    <h2><span class="num">Анализ · 03</span>Что работает — продвижение и форматы</h2>
+    <p class="section-intro">Из 1 709 объявлений живой спрос (просмотры сегодня) получают только 258 — это 15% выдачи. Что отличает «живые» 15% от мёртвых 85%? Платное продвижение и правильный заголовок.</p>
+
+    <h3>Лифт по дневным просмотрам от платного продвижения</h3>
+    <div class="card">
+      <div class="promo-row">
+        <div class="lbl">XL-объявление</div>
+        <div class="bar-wrap"><div class="bar" style="width:100%">8,95 просм/день</div></div>
+        <div class="mult">×18,9</div>
+      </div>
+      <div class="promo-row">
+        <div class="lbl">Выделение</div>
+        <div class="bar-wrap"><div class="bar" style="width:96%">9,14 просм/день</div></div>
+        <div class="mult">×17,0</div>
+      </div>
+      <div class="promo-row">
+        <div class="lbl">Простое продвижение</div>
+        <div class="bar-wrap"><div class="bar" style="width:44%">2,42 просм/день</div></div>
+        <div class="mult">×8,2</div>
+      </div>
+      <div class="promo-row">
+        <div class="lbl">Снижение цены</div>
+        <div class="bar-wrap"><div class="bar" style="width:30%">2,75 просм/день</div></div>
+        <div class="mult">×4,8</div>
+      </div>
+      <div class="promo-row">
+        <div class="lbl" style="color:#64748b">Без продвижения</div>
+        <div class="bar-wrap"><div class="bar" style="width:6%;background:#94a3b8">0,54 просм/день</div></div>
+        <div class="mult" style="color:#94a3b8">×1,0</div>
+      </div>
+      <div style="font-size:13px;color:#64748b;margin-top:12px">Сравниваем среднее число просмотров «сегодня» у объявлений с активным инструментом продвижения и без него. У всех конкурентов сейчас всего 20 объявлений с XL — место для нас.</div>
+    </div>
+
+    <h3>Что ищут покупатели — данные из «Аналитики спроса» Авито Pro</h3>
+    <p style="font-size:14px;color:#64748b;margin:0 0 16px">Реальное число поисковых запросов за 30 дней по всей России. 5 461 запрос всего — это уникальные поисковые сессии, не просмотры. Каждый запрос → пользователь смотрит несколько объявлений в выдаче, отсюда суточный поток просмотров ниши ≈ 1 000.</p>
+    <table>
+      <thead><tr><th>Поисковый запрос</th><th class="num">Запросов / мес</th><th class="num">Доля</th><th class="num">Конкурирующих объявл.</th><th>Что значит</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Мини АЗС</strong></td><td class="num hot"><strong>2 535</strong></td><td class="num"><strong>46,4%</strong></td><td class="num">717</td><td><span class="city-badge green">Главный запрос — обязателен в заголовках</span></td></tr>
+        <tr><td><strong>Контейнерная АЗС</strong></td><td class="num hot"><strong>1 038</strong></td><td class="num"><strong>19,0%</strong></td><td class="num">444</td><td><span class="city-badge green">Второй главный — наш профильный термин</span></td></tr>
+        <tr><td><strong>Мобильная АЗС</strong></td><td class="num warm">963</td><td class="num">17,6%</td><td class="num">298</td><td>Сильный третий — включить в часть объявлений</td></tr>
+        <tr><td>Мини заправка</td><td class="num">303</td><td class="num">5,6%</td><td class="num">—</td><td>Народная формулировка, в часть объявлений</td></tr>
+        <tr><td>Модульная АЗС</td><td class="num">270</td><td class="num">4,9%</td><td class="num">89</td><td>Стабильный запрос</td></tr>
+        <tr><td>КАЗС</td><td class="num">224</td><td class="num">4,1%</td><td class="num">84</td><td>Профильная аббревиатура для B2B</td></tr>
+        <tr><td>Передвижная АЗС</td><td class="num cold">57</td><td class="num">1,0%</td><td class="num">—</td><td>Резерв</td></tr>
+        <tr><td>Контейнерная заправка</td><td class="num cold">54</td><td class="num">1,0%</td><td class="num">—</td><td>Резерв</td></tr>
+        <tr><td>Купить КАЗС</td><td class="num cold">11</td><td class="num">0,2%</td><td class="num">—</td><td>Не использовать</td></tr>
+        <tr><td>Мини автозаправка</td><td class="num cold">6</td><td class="num">0,1%</td><td class="num">—</td><td>Не использовать</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box green" style="margin-top:16px">
+      <strong>Формула заголовков для Спецрешения:</strong> комбинируем 2–3 главных запроса. Базовый — «Контейнерная АЗС / Мини АЗС от производителя [объём] м³». Часть объявлений — «Мобильная АЗС», «Модульная АЗС», «КАЗС под ключ». Каждый заголовок ловит свой кластер поисковиков.
+    </div>
+
+  </div>
+</section>
+
+<!-- ТОЧКА Б — КАЛЬКУЛЯТОР -->
+<section style="background:linear-gradient(180deg,#f8fafc,#eff6ff)">
+  <div class="container">
+    <h2><span class="num">Точка Б · 04</span>Прогноз результата за 3 месяца</h2>
+    <p class="section-intro">Кликните по сценарию — воронка пересчитается. Сценарии различаются конверсиями на каждом этапе и долей рынка, которую удастся откусить.</p>
+
+    <div class="calc">
+      <div class="scenario-tabs">
+        <button class="scenario-tab" data-scenario="bad">Пессимистично</button>
+        <button class="scenario-tab active" data-scenario="real">Реалистично</button>
+        <button class="scenario-tab" data-scenario="good">Оптимистично</button>
+      </div>
+
+      <div class="funnel real" id="funnel">
+        <div class="funnel-step">
+          <div class="step-lbl">Сетка объявлений</div>
+          <div class="step-val" id="step-ads">12</div>
+          <div class="step-unit">объявлений</div>
+          <div class="step-rate" id="step-share">7,5% рынка</div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-lbl">Просмотры в месяц</div>
+          <div class="step-val" id="step-views">2 200</div>
+          <div class="step-unit">просм/мес</div>
+          <div class="step-rate" id="step-views-day">≈ 73/день</div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-lbl">Контакты в месяц</div>
+          <div class="step-val" id="step-contacts">55</div>
+          <div class="step-unit">звонок/сообщение</div>
+          <div class="step-rate" id="step-cv1">конверсия 2,5%</div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-lbl">Квалиф. лиды/мес</div>
+          <div class="step-val" id="step-leads">22</div>
+          <div class="step-unit">с потребностью</div>
+          <div class="step-rate" id="step-cv2">конверсия 40%</div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-lbl">Сделок за 3 месяца</div>
+          <div class="step-val" id="step-deals">3</div>
+          <div class="step-unit">подписанных договора</div>
+          <div class="step-rate" id="step-cv3">конверсия 5%</div>
+        </div>
+      </div>
+
+      <div class="scenario-summary">
+        <div class="summ-card">
+          <div class="label">Выручка за 3 мес</div>
+          <div class="value" id="summ-revenue">20 млн ₽</div>
+          <div class="detail">средний чек 6,7 млн ₽</div>
+        </div>
+        <div class="summ-card">
+          <div class="label">Стоимость контакта</div>
+          <div class="value" id="summ-cpc">1 000 ₽</div>
+          <div class="detail">бюджет ÷ контакты</div>
+        </div>
+        <div class="summ-card">
+          <div class="label">Стоимость квалиф. лида</div>
+          <div class="value" id="summ-cpl">2 500 ₽</div>
+          <div class="detail">бюджет ÷ лиды</div>
+        </div>
+        <div class="summ-card">
+          <div class="label">ROI за 3 месяца</div>
+          <div class="value" id="summ-roi">×5,4</div>
+          <div class="detail">маржа клиента ÷ расход</div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top:48px">Откуда берутся цифры — нормальные бенчмарки B2B Авито</h3>
+    <table>
+      <thead><tr><th>Этап воронки</th><th class="num">Пессимистично</th><th class="num">Реалистично</th><th class="num">Оптимистично</th></tr></thead>
+      <tbody>
+        <tr><td>Доля рынка по просмотрам (от 30 тыс/мес)</td><td class="num">5%</td><td class="num">7,5%</td><td class="num">10%</td></tr>
+        <tr><td>Просмотр → запрос контакта</td><td class="num">1,5%</td><td class="num">2,5%</td><td class="num">4%</td></tr>
+        <tr><td>Контакт → квалиф. лид</td><td class="num">25%</td><td class="num">40%</td><td class="num">50%</td></tr>
+        <tr><td>Квалиф. лид → сделка</td><td class="num">3%</td><td class="num">5%</td><td class="num">8%</td></tr>
+      </tbody>
+    </table>
+    <p class="footer-note" style="margin-top:8px">Бенчмарки взяты для B2B-оборудования со средним чеком 1–10 млн ₽. На месяце 1 пересчитываем по фактическим данным из Битрикс24.</p>
+  </div>
+</section>
+
+<!-- БЮДЖЕТ -->
+<section>
+  <div class="container">
+    <h2><span class="num">Деньги · 05</span>Бюджет — две статьи</h2>
+    <p class="section-intro">Чётко разделяем: моя работа (зарплата агентства) и бюджет Авито (деньги Спецрешения уходят на размещения и продвижение).</p>
+
+    <div class="budget-grid">
+      <div class="budget-block">
+        <h4>Моя работа</h4>
+        <div class="budget-line"><span>Месяц 1 — сборка + ведение</span><span class="val">20 000 ₽</span></div>
+        <div class="budget-line"><span>Месяц 2 — ведение</span><span class="val">20 000 ₽</span></div>
+        <div class="budget-line"><span>Месяц 3 — ведение</span><span class="val">20 000 ₽</span></div>
+        <div class="budget-line total"><span>Итого за 3 месяца</span><span class="val">60 000 ₽</span></div>
+      </div>
+
+      <div class="budget-block">
+        <h4>Бюджет Авито (деньги Спецрешения)</h4>
+        <div class="budget-line"><span>Подписка «Расширенный»</span><span class="val">2 500 ₽/мес</span></div>
+        <div class="budget-line"><span>Размещение 12 объявлений</span><span class="val">12 000 ₽/мес</span></div>
+        <div class="budget-line"><span>Простое продвижение 12 объявлений</span><span class="val">6 000 ₽/мес</span></div>
+        <div class="budget-line"><span>XL на 3 топ-объявления</span><span class="val">12 000 ₽/мес</span></div>
+        <div class="budget-line"><span>Выделение цветом на 5 объявлений</span><span class="val">5 000 ₽/мес</span></div>
+        <div class="budget-line total"><span>Итого Авито в месяц (≈)</span><span class="val">35 000 ₽</span></div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>⚠ Точные тарифы Авито</strong> по нашей категории видны только в личном кабинете после регистрации бизнес-аккаунта. Эту цифру уточним в первую неделю работы и согласуем по факту — может оказаться 25 или 45 тыс, но не в разы.
+    </div>
+
+    <h3>Сводный расход и точка окупаемости</h3>
+    <table>
+      <thead><tr><th>Статья</th><th class="num">Месяц 1</th><th class="num">Месяц 2</th><th class="num">Месяц 3</th><th class="num">Итого 3 мес</th></tr></thead>
+      <tbody>
+        <tr><td>Моя работа</td><td class="num">20 000 ₽</td><td class="num">20 000 ₽</td><td class="num">20 000 ₽</td><td class="num"><strong>60 000 ₽</strong></td></tr>
+        <tr><td>Бюджет Авито</td><td class="num">35 000 ₽</td><td class="num">35 000 ₽</td><td class="num">35 000 ₽</td><td class="num"><strong>105 000 ₽</strong></td></tr>
+        <tr style="background:#0f172a;color:#fff"><td><strong style="color:#fff">ВСЕГО</strong></td><td class="num" style="color:#fff"><strong>55 000 ₽</strong></td><td class="num" style="color:#fff"><strong>55 000 ₽</strong></td><td class="num" style="color:#fff"><strong>55 000 ₽</strong></td><td class="num" style="color:#fff"><strong>165 000 ₽</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box green" style="margin-top:24px">
+      <strong>Точка окупаемости</strong> при марже Спецрешения 5%: одна сделка на 3,3 млн ₽ покрывает все 3 месяца целиком. Одна сделка на 7 млн ₽ — окупает работу больше чем в 2 раза. Реалистичный сценарий (3 сделки за квартал, ~20 млн выручки) — ROI ×6.
+    </div>
+  </div>
+</section>
+
+<!-- ДОРОЖНАЯ КАРТА -->
+<section>
+  <div class="container">
+    <h2><span class="num">Запуск · 06</span>Дорожная карта первого месяца</h2>
+    <p class="section-intro">Четыре недели = четыре контрольные точки. К концу месяца — отчёт с фактическими цифрами вместо прогнозов.</p>
+
+    <div class="roadmap">
+      <div class="week">
+        <h4>Неделя 1 — Запуск аккаунта</h4>
+        <div class="week-goal">Цель: упаковать, не запуская трафик.</div>
+        <ul>
+          <li>Регистрируем бизнес-аккаунт Авито Pro, подключаем тариф «Расширенный»</li>
+          <li>Уточняем точные цены Авито по нашей категории — пересчитываем бюджет</li>
+          <li>Собираем фото с производства, описания моделей, схемы оплаты и монтажа</li>
+          <li>Готовим черновики 12 объявлений: разные заголовки, разные модели, разные города</li>
+        </ul>
+        <div class="artifact">Артефакт: карточка бизнес-аккаунта + черновики объявлений на согласовании</div>
+      </div>
+
+      <div class="week">
+        <h4>Неделя 2 — Публикация и первая волна</h4>
+        <div class="week-goal">Цель: запустить в выдачу и начать приём заявок.</div>
+        <ul>
+          <li>Публикуем 12 объявлений в выбранных городах</li>
+          <li>Ставим XL на 3 топ (Москва, СПб, Краснодар), выделение на 5</li>
+          <li>Подключаем приём заявок в Битрикс24 (тот же CRM, где Я.Директ)</li>
+        </ul>
+        <div class="artifact">Артефакт: все объявления в выдаче, заявки идут в Битрикс</div>
+      </div>
+
+      <div class="week">
+        <h4>Неделя 3 — Оптимизация</h4>
+        <div class="week-goal">Цель: усиливать работающее, выкидывать слабое.</div>
+        <ul>
+          <li>Смотрим первую статистику по «Сегодня просмотров» / «Контактов»</li>
+          <li>Перебрасываем XL со слабых объявлений на сильные</li>
+          <li>Тестируем 2–3 новых заголовка (А/Б «КАЗС» vs «Контейнерная АЗС»)</li>
+          <li>Запускаем по 1 объявлению в резервных городах: Казань, Пенза, Тверь</li>
+        </ul>
+        <div class="artifact">Артефакт: срез — что собирает спрос, что нет</div>
+      </div>
+
+      <div class="week">
+        <h4>Неделя 4 — Первый отчёт</h4>
+        <div class="week-goal">Цель: получить «ок» от Ольги на месяц 2 на фактических цифрах.</div>
+        <ul>
+          <li>Полный отчёт за месяц: просмотры, контакты, заявки в Битрикс</li>
+          <li>Сравнение с конкурентами по объявлениям и просмотрам</li>
+          <li>Согласование плана месяца 2 с Ольгой</li>
+        </ul>
+        <div class="artifact">Артефакт: первый отчёт + пересчёт юнит-экономики на факте</div>
+      </div>
+    </div>
+
+    <h3>Дальше: месяцы 2–3</h3>
+    <div class="card-grid cols-2">
+      <div class="card">
+        <h4 style="margin-top:0">Месяц 2 — Масштабирование</h4>
+        <ul>
+          <li>Объявления с лучшим CTR — усиливаем XL и пакетами «До 5x просмотров»</li>
+          <li>Слабые объявления переписываем или снимаем</li>
+          <li>Тестируем заход в категорию «Готовый бизнес» (под коммерческое направление)</li>
+          <li>Пересчёт юнит-экономики по фактическим данным</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Месяц 3 — Доводка под осенний пик</h4>
+        <ul>
+          <li>Сентябрь-октябрь — главный сезон по агро и нефтянке (уборочная)</li>
+          <li>К этому моменту аккаунт уже обкатан, рейтинг прокачан</li>
+          <li>Максимальное продвижение на топ-объявлениях</li>
+          <li>Финал: срез «было / стало», подтверждённые сделки, режим месяца 4+</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="border-bottom:none">
+  <div class="container">
+    <h2><span class="num">Решение · 07</span>Что от вас нужно</h2>
+    <div class="cta">
+      <h3>Пакет «Авито под ключ + ведение»</h3>
+      <p>3 месяца работы.</p>
+      <div class="price-line">20 000 ₽ на старте</div>
+      <div class="price-detail">+ бюджет Авито ≈&nbsp;35 000 ₽/мес — отдельно, через ЛК Спецрешения.</div>
+    </div>
+
+    <div class="highlight-box blue" style="margin-top:32px">
+      <strong>Сезонность работает в нашу пользу:</strong> по данным парсинга, конкуренты массово обновляют объявления именно сейчас (1 187 публикаций в июне — против 8 в апреле). Пики спроса — апрель-май и сентябрь-октябрь. Стартуя в июне-июле, на осеннюю волну заходим уже подготовленными.
+    </div>
+  </div>
+</section>
+
+<script>
+const SCENARIOS = {
+  bad: {
+    name: 'Пессимистично',
+    share: 5,           // % от рынка 30к просмотров
+    cv_view_contact: 1.5, // %
+    cv_contact_lead: 25,  // %
+    cv_lead_deal: 3,      // %
+  },
+  real: {
+    name: 'Реалистично',
+    share: 7.5,
+    cv_view_contact: 2.5,
+    cv_contact_lead: 40,
+    cv_lead_deal: 5,
+  },
+  good: {
+    name: 'Оптимистично',
+    share: 10,
+    cv_view_contact: 4,
+    cv_contact_lead: 50,
+    cv_lead_deal: 8,
+  }
+};
+
+const MARKET_VIEWS = 30000;       // просмотров/мес в нише
+const AVG_DEAL = 6700000;          // ₽ средний чек
+const TOTAL_3M_BUDGET = 165000;    // ₽ всего за 3 мес (60 моя работа + 105 бюджет Авито)
+const CLIENT_MARGIN = 0.05;        // 5% маржа клиента
+const ADS_COUNT = 12;
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ');
+}
+function fmtMln(n){
+  if (n>=1000000) return (n/1000000).toFixed(1).replace('.',',').replace(',0','') + ' млн ₽';
+  return fmt(n) + ' ₽';
+}
+
+function applyScenario(key){
+  const s = SCENARIOS[key];
+  // views per month
+  const views = MARKET_VIEWS * s.share / 100;
+  const viewsDay = views / 30;
+  const contacts = views * s.cv_view_contact / 100;
+  const leads = contacts * s.cv_contact_lead / 100;
+  // deals за 3 месяца, при этом первый месяц как разгон — берём как 1+1+1 равномерно (упрощение, средний прогон)
+  const dealsPerMonth = leads * s.cv_lead_deal / 100;
+  const dealsTotal = dealsPerMonth * 3;
+  const revenue = dealsTotal * AVG_DEAL;
+  // CPL
+  const monthlyBudget = TOTAL_3M_BUDGET / 3;
+  const cpc = contacts > 0 ? monthlyBudget / contacts : 0;
+  const cpl = leads > 0 ? monthlyBudget / leads : 0;
+  const margin = revenue * CLIENT_MARGIN;
+  const roi = margin / TOTAL_3M_BUDGET;
+
+  // populate
+  document.getElementById('step-ads').textContent = ADS_COUNT;
+  document.getElementById('step-share').textContent = s.share + '% рынка';
+
+  document.getElementById('step-views').textContent = fmt(views);
+  document.getElementById('step-views-day').textContent = '≈ ' + Math.round(viewsDay) + '/день';
+
+  document.getElementById('step-contacts').textContent = fmt(contacts);
+  document.getElementById('step-cv1').textContent = 'конверсия ' + s.cv_view_contact + '%';
+
+  document.getElementById('step-leads').textContent = fmt(leads);
+  document.getElementById('step-cv2').textContent = 'конверсия ' + s.cv_contact_lead + '%';
+
+  // деселс — округление до одного знака если < 5, иначе целое
+  let dealsText;
+  if (dealsTotal < 5) dealsText = dealsTotal.toFixed(1).replace('.',',').replace(',0','');
+  else dealsText = Math.round(dealsTotal);
+  document.getElementById('step-deals').textContent = dealsText;
+  document.getElementById('step-cv3').textContent = 'конверсия ' + s.cv_lead_deal + '%';
+
+  document.getElementById('summ-revenue').textContent = fmtMln(revenue);
+  document.getElementById('summ-cpc').textContent = fmt(cpc) + ' ₽';
+  document.getElementById('summ-cpl').textContent = fmt(cpl) + ' ₽';
+  document.getElementById('summ-roi').textContent = '×' + roi.toFixed(1).replace('.',',');
+
+  // Расцветка воронки
+  const f = document.getElementById('funnel');
+  f.classList.remove('bad','real','good');
+  f.classList.add(key);
+
+  // вкладки
+  document.querySelectorAll('.scenario-tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.scenario === key);
+  });
+}
+
+document.querySelectorAll('.scenario-tab').forEach(t=>{
+  t.addEventListener('click', ()=> applyScenario(t.dataset.scenario));
+});
+
+// инициализация
+applyScenario('real');
+</script>
+
+</body>
+</html>
